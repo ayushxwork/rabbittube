@@ -15,6 +15,12 @@ export default function HomeVideoGrid({ initialVideos, topics }: HomeVideoGridPr
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTopic, setSelectedTopic] = useState("All");
   const [sortBy, setSortBy] = useState<SortType>("vouched");
+  const [visibleCount, setVisibleCount] = useState(24);
+
+  // Reset pagination when filters change
+  useEffect(() => {
+    setVisibleCount(24);
+  }, [searchQuery, selectedTopic, sortBy]);
 
   // Hydrate filters from URL on mount
   useEffect(() => {
@@ -147,11 +153,24 @@ export default function HomeVideoGrid({ initialVideos, topics }: HomeVideoGridPr
 
       {/* Video Grid */}
       {filteredVideos.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-          {filteredVideos.map((video) => (
-            <VideoCard key={video.video_id} video={video} />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            {filteredVideos.slice(0, visibleCount).map((video) => (
+              <VideoCard key={video.video_id} video={video} />
+            ))}
+          </div>
+          {visibleCount < filteredVideos.length && (
+            <div className="flex justify-center pt-4">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((c) => c + 24)}
+                className="px-5 py-2 rounded-full text-xs font-medium bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-800 hover:bg-neutral-200/80 dark:hover:bg-neutral-800 transition-smooth active:scale-95"
+              >
+                Load more
+              </button>
+            </div>
+          )}
+        </>
       ) : (
         <div className="text-center py-16 border border-dashed border-neutral-300 dark:border-neutral-700 rounded-lg p-6">
           <p className="text-sm font-medium text-neutral-600 dark:text-neutral-400">
