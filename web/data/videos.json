@@ -11994,5 +11994,113 @@
     "first_linked_year": 2024,
     "last_linked_year": 2026,
     "comments": []
+  },
+  {
+    "video_id": "HyznrdDSSGM",
+    "title": "Building an 8-bit breadboard computer!",
+    "channel": "Ben Eater",
+    "topic": "systems-and-craft",
+    "summary": "Building a programmable 8-bit computer from scratch on breadboards.",
+    "distinct_users": 5,
+    "distinct_months": 3,
+    "first_linked_year": 2024,
+    "last_linked_year": 2026,
+    "comments": []
+  },
+  {
+    "video_id": "QZwneRb-zqA",
+    "title": "Exploring How Computers Work",
+    "channel": "Sebastian Lague",
+    "topic": "coding-and-computing",
+    "summary": "From logic gates to a working CPU in visual simulation.",
+    "distinct_users": 5,
+    "distinct_months": 3,
+    "first_linked_year": 2024,
+    "last_linked_year": 2026,
+    "comments": []
+  },
+  {
+    "video_id": "WUvTyaaNkzM",
+    "title": "The essence of calculus",
+    "channel": "3Blue1Brown",
+    "topic": "math-and-logic",
+    "summary": "Geometric intuition for derivatives and integrals.",
+    "distinct_users": 5,
+    "distinct_months": 3,
+    "first_linked_year": 2024,
+    "last_linked_year": 2026,
+    "comments": []
+  },
+  {
+    "video_id": "b7FxPsqfkOY",
+    "title": "Imaginary Numbers Are Real [Part 1: Introduction]",
+    "channel": "Welch Labs",
+    "topic": "math-and-logic",
+    "summary": "Why imaginary numbers are essential to algebra and physics.",
+    "distinct_users": 5,
+    "distinct_months": 3,
+    "first_linked_year": 2024,
+    "last_linked_year": 2026,
+    "comments": []
+  },
+  {
+    "video_id": "s86-Z-CbaHA",
+    "title": "The Banach-Tarski Paradox",
+    "channel": "Vsauce",
+    "topic": "math-and-logic",
+    "summary": "Infinity, measure theory, and one of math’s wildest paradoxes.",
+    "distinct_users": 5,
+    "distinct_months": 3,
+    "first_linked_year": 2024,
+    "last_linked_year": 2026,
+    "comments": []
+  },
+  {
+    "video_id": "pTn6Ewhb27k",
+    "title": "Why No One Has Measured The Speed Of Light",
+    "channel": "Veritasium",
+    "topic": "science-and-nature",
+    "summary": "One-way vs two-way speed of light and simultaneity.",
+    "distinct_users": 5,
+    "distinct_months": 3,
+    "first_linked_year": 2024,
+    "last_linked_year": 2026,
+    "comments": []
+  },
+  {
+    "video_id": "G2_Q9FoD-oQ",
+    "title": "How Does a CPU Work?",
+    "channel": "Branch Education",
+    "topic": "systems-and-craft",
+    "summary": "3D visualization of transistors, ALU, and instruction cycles.",
+    "distinct_users": 5,
+    "distinct_months": 3,
+    "first_linked_year": 2024,
+    "last_linked_year": 2026,
+    "comments": []
+  },
+  {
+    "video_id": "d86ws7mQYIg",
+    "title": "How do Graphics Cards Work?",
+    "channel": "Branch Education",
+    "topic": "systems-and-craft",
+    "summary": "Inside a GPU: shaders, memory, and parallel pipelines.",
+    "distinct_users": 5,
+    "distinct_months": 3,
+    "first_linked_year": 2024,
+    "last_linked_year": 2026,
+    "comments": []
+  },
+  {
+    "video_id": "ux8GZAtCN-M",
+    "title": "The Origin of Consciousness",
+    "channel": "Kurzgesagt – In a Nutshell",
+    "topic": "mind-and-philosophy",
+    "summary": "How awareness evolved from simple nervous systems.",
+    "distinct_users": 5,
+    "distinct_months": 3,
+    "first_linked_year": 2024,
+    "last_linked_year": 2026,
+    "comments": []
   }
 ]

@@ -278,5 +278,68 @@
     "channel": "Kings and Generals",
     "topic": "history-and-civilizations",
     "note": "Longform historical overview of Rome's institutions."
+  },
+  {
+    "video_id": "HyznrdDSSGM",
+    "title": "Building an 8-bit breadboard computer!",
+    "channel": "Ben Eater",
+    "topic": "systems-and-craft",
+    "note": "Building a programmable 8-bit computer from scratch on breadboards."
+  },
+  {
+    "video_id": "QZwneRb-zqA",
+    "title": "Exploring How Computers Work",
+    "channel": "Sebastian Lague",
+    "topic": "coding-and-computing",
+    "note": "From logic gates to a working CPU in visual simulation."
+  },
+  {
+    "video_id": "WUvTyaaNkzM",
+    "title": "The essence of calculus",
+    "channel": "3Blue1Brown",
+    "topic": "math-and-logic",
+    "note": "Geometric intuition for derivatives and integrals."
+  },
+  {
+    "video_id": "b7FxPsqfkOY",
+    "title": "Imaginary Numbers Are Real [Part 1: Introduction]",
+    "channel": "Welch Labs",
+    "topic": "math-and-logic",
+    "note": "Why imaginary numbers are essential to algebra and physics."
+  },
+  {
+    "video_id": "s86-Z-CbaHA",
+    "title": "The Banach-Tarski Paradox",
+    "channel": "Vsauce",
+    "topic": "math-and-logic",
+    "note": "Infinity, measure theory, and one of math’s wildest paradoxes."
+  },
+  {
+    "video_id": "pTn6Ewhb27k",
+    "title": "Why No One Has Measured The Speed Of Light",
+    "channel": "Veritasium",
+    "topic": "science-and-nature",
+    "note": "One-way vs two-way speed of light and simultaneity."
+  },
+  {
+    "video_id": "G2_Q9FoD-oQ",
+    "title": "How Does a CPU Work?",
+    "channel": "Branch Education",
+    "topic": "systems-and-craft",
+    "note": "3D visualization of transistors, ALU, and instruction cycles."
+  },
+  {
+    "video_id": "d86ws7mQYIg",
+    "title": "How do Graphics Cards Work?",
+    "channel": "Branch Education",
+    "topic": "systems-and-craft",
+    "note": "Inside a GPU: shaders, memory, and parallel pipelines."
+  },
+  {
+    "video_id": "ux8GZAtCN-M",
+    "title": "The Origin of Consciousness",
+    "channel": "Kurzgesagt – In a Nutshell",
+    "topic": "mind-and-philosophy",
+    "note": "How awareness evolved from simple nervous systems."
   }
 ]
