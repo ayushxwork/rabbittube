@@ -3,8 +3,8 @@ import { getVideoCards, getActiveTopics } from "../lib/data";
 import HomeVideoGrid from "../components/HomeVideoGrid";
 
 export const metadata: Metadata = {
-  title: "VideoHub - Community-Curated YouTube Index",
-  description: "Curated index of YouTube videos that Hacker News commenters repeatedly link to.",
+  title: "RabbitTube",
+  description: "Videos people keep vouching for.",
 };
 
 export default function HomePage() {
@@ -12,14 +12,7 @@ export default function HomePage() {
   const topics = getActiveTopics();
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold tracking-tight">Frequently Linked Videos</h1>
-        <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-          Tech talks, tutorials, and discussions repeatedly linked on Hacker News.
-        </p>
-      </div>
-
+    <div className="space-y-8">
       <HomeVideoGrid initialVideos={videos} topics={topics} />
     </div>
   );

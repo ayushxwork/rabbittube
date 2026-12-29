@@ -26,20 +26,31 @@ export default function VideoCard({ video }: VideoCardProps) {
   };
 
   const channel = getVideoChannel(video);
+  const yearRange =
+    typeof video.first_linked_year === "number" &&
+    typeof video.last_linked_year === "number"
+      ? video.first_linked_year === video.last_linked_year
+        ? `${video.first_linked_year}`
+        : `${video.first_linked_year}–${video.last_linked_year}`
+      : null;
 
   return (
-    <article className="flex flex-col bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg overflow-hidden hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors">
+    <article className="group/card flex flex-col bg-white dark:bg-neutral-900/70 border border-neutral-200/70 dark:border-neutral-800/70 rounded-xl overflow-hidden hover:border-neutral-300 dark:hover:border-neutral-700 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/[0.04] dark:hover:shadow-black/40 transition-smooth animate-fade-up">
       {/* Thumbnail area */}
-      <Link href={`/v/${video.video_id}`} className="relative aspect-video w-full bg-neutral-100 dark:bg-neutral-800 block group overflow-hidden">
+      <Link
+        href={`/v/${video.video_id}`}
+        className="relative aspect-video w-full bg-neutral-100 dark:bg-neutral-800 block overflow-hidden"
+      >
         <img
           src={`https://i.ytimg.com/vi/${video.video_id}/hqdefault.jpg`}
           alt={video.title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+          className="w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:scale-[1.03]"
           loading="lazy"
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent opacity-0 group-hover/card:opacity-100 transition-smooth" />
         {/* Topic Tag Badge */}
         {video.topic && (
-          <span className="absolute bottom-2 left-2 bg-black/80 text-white text-[11px] font-medium px-2 py-0.5 rounded">
+          <span className="absolute bottom-2.5 left-2.5 backdrop-blur-md bg-black/55 text-white/95 text-[11px] font-medium px-2.5 py-0.5 rounded-full">
             {video.topic}
           </span>
         )}
@@ -50,34 +61,33 @@ export default function VideoCard({ video }: VideoCardProps) {
             onClick={handleToggleWatchLater}
             title={saved ? "Remove from Watch later" : "Save to Watch later"}
             aria-label={saved ? "Remove from Watch later" : "Save to Watch later"}
-            className="absolute top-2 right-2 p-1.5 rounded-full bg-black/70 hover:bg-black text-white text-xs opacity-0 group-hover:opacity-100 transition-opacity"
+            className={`absolute top-2.5 right-2.5 w-7 h-7 rounded-full backdrop-blur-md flex items-center justify-center text-xs transition-smooth active:scale-90 ${
+              saved
+                ? "bg-white text-black opacity-100 shadow-sm"
+                : "bg-black/55 hover:bg-black/80 text-white opacity-0 group-hover/card:opacity-100"
+            }`}
           >
-            {saved ? "✓" : "⏱"}
+            {saved ? "✓" : "+"}
           </button>
         )}
       </Link>
 
       {/* Info area */}
-      <div className="p-3.5 flex flex-col flex-1">
-        <h3 className="font-semibold text-sm leading-snug line-clamp-2 hover:text-blue-600 dark:hover:text-blue-400">
-          <Link href={`/v/${video.video_id}`}>
-            {video.title}
-          </Link>
+      <div className="p-4 flex flex-col flex-1 gap-1.5">
+        <h3 className="font-medium text-sm leading-snug line-clamp-2 text-neutral-900 dark:text-neutral-100 group-hover/card:text-black dark:group-hover/card:text-white transition-smooth">
+          <Link href={`/v/${video.video_id}`}>{video.title}</Link>
         </h3>
-        
-        <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-1 line-clamp-1">
-          {channel}
-        </p>
 
-        <p className="text-[11px] text-neutral-500 dark:text-neutral-500 mt-0.5">
-          Linked by {video.distinct_users} {video.distinct_users === 1 ? "person" : "people"} over {video.distinct_months} {video.distinct_months === 1 ? "month" : "months"}
-          {typeof video.first_linked_year === "number" && typeof video.last_linked_year === "number" && (
-            <> · First linked {video.first_linked_year} · last linked {video.last_linked_year}</>
-          )}
-        </p>
+        <div className="flex items-center justify-between gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+          <span className="truncate">{channel}</span>
+          <span className="shrink-0 text-[11px] text-neutral-400 dark:text-neutral-500 tabular-nums">
+            {video.distinct_users} {video.distinct_users === 1 ? "vouch" : "vouches"}
+            {yearRange ? ` · ${yearRange}` : ""}
+          </span>
+        </div>
 
         {video.summary && (
-          <p className="text-xs text-neutral-700 dark:text-neutral-300 mt-2 line-clamp-2 bg-neutral-50 dark:bg-neutral-800/50 p-2 rounded border border-neutral-100 dark:border-neutral-800 flex-1">
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 line-clamp-2 leading-relaxed">
             {video.summary}
           </p>
         )}
