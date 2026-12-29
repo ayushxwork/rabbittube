@@ -50,82 +50,81 @@ export default function LibraryView({ allVideos }: LibraryViewProps) {
       : getTabVideos(historyIds);
 
   return (
-    <div className="space-y-6">
-      {/* Page Title */}
-      <div>
-        <h1 className="text-xl font-bold tracking-tight">Your Library</h1>
-        <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-          Saved and recently watched videos stored locally in your browser.
-        </p>
-      </div>
-
-      {/* Tabs */}
-      <div className="flex items-center justify-between border-b border-neutral-200 dark:border-neutral-800">
-        <div className="flex items-center gap-6">
-          <button
-            type="button"
-            onClick={() => setActiveTab("liked")}
-            className={`pb-3 text-sm font-semibold transition-colors relative ${
-              activeTab === "liked"
-                ? "text-black dark:text-white border-b-2 border-black dark:border-white"
-                : "text-neutral-500 hover:text-black dark:hover:text-white"
-            }`}
-          >
-            Liked {mounted && `(${likedIds.length})`}
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("watch_later")}
-            className={`pb-3 text-sm font-semibold transition-colors relative ${
-              activeTab === "watch_later"
-                ? "text-black dark:text-white border-b-2 border-black dark:border-white"
-                : "text-neutral-500 hover:text-black dark:hover:text-white"
-            }`}
-          >
-            Watch Later {mounted && `(${watchLaterIds.length})`}
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("history")}
-            className={`pb-3 text-sm font-semibold transition-colors relative ${
-              activeTab === "history"
-                ? "text-black dark:text-white border-b-2 border-black dark:border-white"
-                : "text-neutral-500 hover:text-black dark:hover:text-white"
-            }`}
-          >
-            History {mounted && `(${historyIds.length})`}
-          </button>
+    <div className="space-y-8 animate-fade-in">
+      {/* Pill Tabs */}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-1.5 bg-neutral-100/80 dark:bg-neutral-900/80 p-1 rounded-full border border-neutral-200/60 dark:border-neutral-800/60">
+          {(
+            [
+              { id: "liked", label: "Liked", count: likedIds.length },
+              { id: "watch_later", label: "Watch later", count: watchLaterIds.length },
+              { id: "history", label: "History", count: historyIds.length },
+            ] as const
+          ).map((tab) => {
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-smooth active:scale-95 ${
+                  active
+                    ? "bg-white dark:bg-neutral-800 text-neutral-900 dark:text-white shadow-sm"
+                    : "text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-200"
+                }`}
+              >
+                {tab.label}
+                {mounted && (
+                  <span className="ml-1.5 text-[11px] text-neutral-400 dark:text-neutral-500 tabular-nums">
+                    {tab.count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
         </div>
 
         {activeTab === "history" && mounted && historyIds.length > 0 && (
           <button
             type="button"
             onClick={handleClearHistory}
-            className="text-xs text-red-600 dark:text-red-400 hover:underline mb-3"
+            className="text-xs text-neutral-400 hover:text-red-500 dark:hover:text-red-400 transition-smooth px-2 py-1"
           >
-            Clear History
+            Clear history
           </button>
         )}
       </div>
 
       {/* Content */}
       {!mounted ? (
-        <div className="text-center py-16 text-sm text-neutral-400">
-          Loading library...
+        <div className="text-center py-20 text-xs text-neutral-400 animate-pulse">
+          Loading...
         </div>
       ) : currentList.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div
+          key={activeTab}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 animate-fade-up"
+        >
           {currentList.map((video) => (
             <VideoCard key={video.video_id} video={video} />
           ))}
         </div>
       ) : (
-        <div className="text-center py-16 border border-dashed border-neutral-300 dark:border-neutral-700 rounded-lg p-6">
-          <p className="text-sm font-medium text-neutral-600 dark:text-neutral-400">
-            {activeTab === "liked" && "No liked videos yet. Click the Like button on any video page."}
-            {activeTab === "watch_later" && "No videos in Watch Later. Save videos from the home grid or video pages."}
-            {activeTab === "history" && "No watch history. Videos you play will appear here."}
+        <div
+          key={`${activeTab}-empty`}
+          className="text-center py-20 border border-dashed border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 space-y-3 animate-fade-in"
+        >
+          <p className="text-sm text-neutral-500 dark:text-neutral-400">
+            {activeTab === "liked" && "No liked videos yet."}
+            {activeTab === "watch_later" && "Nothing saved for later."}
+            {activeTab === "history" && "No watch history yet."}
           </p>
+          <a
+            href="/"
+            className="inline-block px-4 py-1.5 rounded-full text-xs font-medium bg-neutral-900 text-white dark:bg-white dark:text-neutral-900 hover:opacity-85 transition-smooth active:scale-95"
+          >
+            Explore videos
+          </a>
         </div>
       )}
     </div>

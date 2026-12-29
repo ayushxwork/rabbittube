@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { VideoCardData, getVideoChannel } from "../types";
 import VideoCard from "./VideoCard";
 
@@ -9,18 +9,41 @@ interface HomeVideoGridProps {
   topics: string[];
 }
 
+type SortType = "vouched" | "longest" | "recent";
+
 export default function HomeVideoGrid({ initialVideos, topics }: HomeVideoGridProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTopic, setSelectedTopic] = useState("All");
+  const [sortBy, setSortBy] = useState<SortType>("vouched");
+
+  // Hydrate filters from URL on mount
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+    const topic = params.get("topic");
+    const sort = params.get("sort") as SortType | null;
+    if (q) setSearchQuery(q);
+    if (topic && (topic === "All" || topics.includes(topic))) setSelectedTopic(topic);
+    if (sort && ["vouched", "longest", "recent"].includes(sort)) setSortBy(sort);
+  }, [topics]);
+
+  // Sync filters to URL
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (searchQuery.trim()) params.set("q", searchQuery.trim());
+    if (selectedTopic !== "All") params.set("topic", selectedTopic);
+    if (sortBy !== "vouched") params.set("sort", sortBy);
+    const qs = params.toString();
+    const nextUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+    window.history.replaceState(null, "", nextUrl);
+  }, [searchQuery, selectedTopic, sortBy]);
 
   const filteredVideos = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
-    return initialVideos.filter((v) => {
-      // Topic filter
+    const list = initialVideos.filter((v) => {
       if (selectedTopic !== "All" && v.topic !== selectedTopic) {
         return false;
       }
-      // Text search filter
       if (q) {
         const title = (v.title || "").toLowerCase();
         const channel = getVideoChannel(v).toLowerCase();
@@ -29,7 +52,15 @@ export default function HomeVideoGrid({ initialVideos, topics }: HomeVideoGridPr
       }
       return true;
     });
-  }, [initialVideos, selectedTopic, searchQuery]);
+
+    if (sortBy === "longest") {
+      return [...list].sort((a, b) => (b.distinct_months || 0) - (a.distinct_months || 0));
+    }
+    if (sortBy === "recent") {
+      return [...list].sort((a, b) => (b.last_linked_year || 0) - (a.last_linked_year || 0));
+    }
+    return list;
+  }, [initialVideos, selectedTopic, searchQuery, sortBy]);
 
   return (
     <div className="space-y-6">
@@ -85,11 +116,33 @@ export default function HomeVideoGrid({ initialVideos, topics }: HomeVideoGridPr
         </div>
       </div>
 
-      {/* Results Header */}
-      <div className="flex items-center justify-between text-xs text-neutral-400 dark:text-neutral-500">
+      {/* Results & Sort Header */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-400 dark:text-neutral-500">
         <span className="tabular-nums">
           {filteredVideos.length} {filteredVideos.length === 1 ? "video" : "videos"}
         </span>
+        <div className="flex items-center gap-1">
+          {(
+            [
+              { id: "vouched", label: "Most vouched" },
+              { id: "longest", label: "Longest" },
+              { id: "recent", label: "Recent" },
+            ] as const
+          ).map((opt) => (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => setSortBy(opt.id)}
+              className={`px-2.5 py-1 rounded-full transition-smooth active:scale-95 ${
+                sortBy === opt.id
+                  ? "bg-neutral-200/80 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100 font-medium"
+                  : "hover:text-neutral-700 dark:hover:text-neutral-300"
+              }`}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Video Grid */}
