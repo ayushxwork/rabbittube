@@ -47,14 +47,14 @@ export default async function VideoPage({ params }: PageProps) {
     .slice(0, 8);
 
   return (
-    <div className="max-w-4xl mx-auto space-y-8">
+    <div className="max-w-4xl mx-auto space-y-8 animate-fade-up">
       {/* Back button */}
       <div>
         <Link
           href="/"
-          className="text-xs text-neutral-500 hover:text-black dark:hover:text-white inline-flex items-center gap-1 font-medium"
+          className="text-xs text-neutral-400 hover:text-neutral-900 dark:hover:text-white inline-flex items-center gap-1.5 font-medium transition-smooth"
         >
-          ← Back to all videos
+          ← Back
         </Link>
       </div>
 

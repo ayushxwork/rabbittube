@@ -4,8 +4,8 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 export const metadata: Metadata = {
-  title: "VideoHub - Curated YouTube Index",
-  description: "A curated YouTube index of videos linked by the Hacker News community.",
+  title: "RabbitTube",
+  description: "Videos people keep vouching for.",
 };
 
 export default function RootLayout({
@@ -17,7 +17,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="min-h-screen flex flex-col bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 font-sans antialiased selection:bg-neutral-200 dark:selection:bg-neutral-800">
         <Navbar />
-        <main className="max-w-7xl mx-auto px-4 py-6 flex-1 w-full">
+        <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full animate-fade-in">
           {children}
         </main>
         <Footer />

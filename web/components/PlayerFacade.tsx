@@ -18,12 +18,12 @@ export default function PlayerFacade({ videoId, title }: PlayerFacadeProps) {
 
   return (
     <div className="w-full">
-      <div className="relative aspect-video w-full bg-black rounded-lg overflow-hidden shadow-md">
+      <div className="relative aspect-video w-full bg-black rounded-xl overflow-hidden shadow-lg shadow-black/10 dark:shadow-black/40">
         {isPlaying ? (
           <iframe
             src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`}
             title={title}
-            className="w-full h-full border-0"
+            className="w-full h-full border-0 animate-fade-in"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
@@ -38,14 +38,14 @@ export default function PlayerFacade({ videoId, title }: PlayerFacadeProps) {
             <img
               src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
               alt={title}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
               loading="eager"
             />
             {/* Semi-transparent dark overlay */}
-            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
-            {/* YouTube-style Play Button */}
+            <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-smooth" />
+            {/* Minimal Play Button */}
             <div className="absolute inset-0 flex items-center justify-center">
-              <div className="w-16 h-12 bg-red-600 group-hover:bg-red-700 text-white rounded-xl flex items-center justify-center shadow-lg transition-transform group-hover:scale-105">
+              <div className="w-16 h-12 bg-red-600/95 group-hover:bg-red-600 backdrop-blur-sm text-white rounded-2xl flex items-center justify-center shadow-xl transition-smooth group-hover:scale-110 active:scale-95">
                 <svg
                   className="w-6 h-6 fill-current translate-x-0.5"
                   viewBox="0 0 24 24"
