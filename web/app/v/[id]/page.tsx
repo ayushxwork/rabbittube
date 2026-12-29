@@ -20,12 +20,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const video = getVideoById(id);
   if (!video) {
     return {
-      title: "Video Not Found - VideoHub",
+      title: "Video Not Found - RabbitTube",
     };
   }
   return {
-    title: `${video.title} - VideoHub`,
-    description: video.summary || `Linked on Hacker News by ${video.distinct_users} users.`,
+    title: `${video.title} - RabbitTube`,
+    description: video.summary || `${video.distinct_users} vouches on Hacker News.`,
   };
 }
 
@@ -68,19 +68,19 @@ export default async function VideoPage({ params }: PageProps) {
             <h1 className="text-xl sm:text-2xl font-bold tracking-tight leading-snug">
               {video.title}
             </h1>
-            <div className="flex flex-wrap items-center gap-3 text-xs text-neutral-600 dark:text-neutral-400">
+            <div className="flex flex-wrap items-center gap-2.5 text-xs text-neutral-600 dark:text-neutral-400">
               <span className="font-semibold text-neutral-800 dark:text-neutral-200">
                 {channel}
               </span>
-              <span>•</span>
-              <span className="bg-neutral-100 dark:bg-neutral-800 px-2 py-0.5 rounded text-[11px] font-medium text-neutral-700 dark:text-neutral-300">
+              <span>·</span>
+              <span className="bg-neutral-100 dark:bg-neutral-800 px-2.5 py-0.5 rounded-full text-[11px] font-medium text-neutral-700 dark:text-neutral-300">
                 {video.topic}
               </span>
-              <span>•</span>
+              <span>·</span>
               <span className="text-neutral-500">
-                Linked by {video.distinct_users} {video.distinct_users === 1 ? "person" : "people"} over {video.distinct_months} {video.distinct_months === 1 ? "month" : "months"}
+                {video.distinct_users} {video.distinct_users === 1 ? "vouch" : "vouches"} over {video.distinct_months} {video.distinct_months === 1 ? "month" : "months"}
                 {typeof video.first_linked_year === "number" && typeof video.last_linked_year === "number" && (
-                  <> · First linked {video.first_linked_year} · last linked {video.last_linked_year}</>
+                  <> · {video.first_linked_year === video.last_linked_year ? video.first_linked_year : `${video.first_linked_year}–${video.last_linked_year}`}</>
                 )}
               </span>
             </div>
