@@ -97,7 +97,7 @@ export default function HomeVideoGrid({ initialVideos, topics }: HomeVideoGridPr
                 : "bg-neutral-100/80 dark:bg-neutral-800/70 text-neutral-600 dark:text-neutral-400 hover:bg-neutral-200/80 dark:hover:bg-neutral-800 hover:text-neutral-900 dark:hover:text-neutral-100"
             }`}
           >
-            All · {initialVideos.length}
+            All
           </button>
           {topics.map((t) => (
             <button
