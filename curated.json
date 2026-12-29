@@ -1,0 +1,37 @@
+[
+  {
+    "video_id": "aircAruvnKk",
+    "title": "But what is a neural network? | Deep learning, chapter 1",
+    "channel": "3Blue1Brown",
+    "topic": "math-and-logic",
+    "note": "Visual intuition for neural networks without hype."
+  },
+  {
+    "video_id": "bBC-nXj3Ng4",
+    "title": "How does a transistor work?",
+    "channel": "Veritasium",
+    "topic": "science-and-nature",
+    "note": "Clear physical explanation of semiconductors."
+  },
+  {
+    "video_id": "1-S_36P4F_k",
+    "title": "The Brown-Out of 1965 & The Great Northeast Blackout",
+    "channel": "Technology Connections",
+    "topic": "systems-and-craft",
+    "note": "Deep dive into power grid engineering and cascading failures."
+  },
+  {
+    "video_id": "Y-55913h4_Y",
+    "title": "The Sumerians - Fall of the First Cities",
+    "channel": "Fall of Civilizations",
+    "topic": "history-and-civilizations",
+    "note": "Longform documentary on the rise and collapse of Sumer."
+  },
+  {
+    "video_id": "r6sGWTCMz2k",
+    "title": "But what is a Fourier Series? From heat flow to drawing with circles",
+    "channel": "3Blue1Brown",
+    "topic": "math-and-logic",
+    "note": "Visualizing Fourier series from first principles."
+  }
+]

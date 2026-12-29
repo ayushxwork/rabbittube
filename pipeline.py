@@ -125,6 +125,44 @@ def run_pipeline(
                 }
             )
 
+    # Merge manual curated seeds if curated.json exists
+    if os.path.exists("curated.json"):
+        try:
+            with open("curated.json", "r", encoding="utf-8") as cf:
+                curated_items = json.load(cf)
+            existing_ids = {c["video_id"] for c in filtered_candidates}
+            added = 0
+            for item in curated_items:
+                vid = item.get("video_id")
+                if vid and vid not in existing_ids:
+                    filtered_candidates.append(
+                        {
+                            "video_id": vid,
+                            "distinct_users": 1,
+                            "distinct_months": 1,
+                            "curated": True,
+                            "title": item.get("title", ""),
+                            "channel": item.get("channel", ""),
+                            "topic": item.get("topic", "other"),
+                            "mentions": [
+                                {
+                                    "id": f"curated_{vid}",
+                                    "author": "curator",
+                                    "created_utc": 0,
+                                    "text": item.get("note", ""),
+                                    "thread_title": "Curated Seed",
+                                    "url": "",
+                                }
+                            ],
+                        }
+                    )
+                    existing_ids.add(vid)
+                    added += 1
+            if added:
+                print(f"Merged {added} curated seed videos from curated.json")
+        except Exception as e:
+            print(f"Warning: failed to load curated.json: {e}")
+
     # Sort candidates by number of mentions descending
     filtered_candidates.sort(key=lambda x: len(x["mentions"]), reverse=True)
 
