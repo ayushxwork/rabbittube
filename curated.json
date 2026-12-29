@@ -33,5 +33,110 @@
     "channel": "3Blue1Brown",
     "topic": "math-and-logic",
     "note": "Visualizing Fourier series from first principles."
+  },
+  {
+    "video_id": "Kas0tIxDvrg",
+    "title": "Exponential growth and epidemics",
+    "channel": "3Blue1Brown",
+    "topic": "math-and-logic",
+    "note": "Visualizing logistic curves and exponential dynamics."
+  },
+  {
+    "video_id": "8U1H_8M1X2Y",
+    "title": "Why the James Webb Space Telescope is at L2",
+    "channel": "Scott Manley",
+    "topic": "space-and-cosmos",
+    "note": "Orbital mechanics and Lagrange points explained clearly."
+  },
+  {
+    "video_id": "21eFwbb48sE",
+    "title": "How to Make Everything: The Sandwich",
+    "channel": "How To Make Everything",
+    "topic": "systems-and-craft",
+    "note": "Building every ingredient of a sandwich from raw materials."
+  },
+  {
+    "video_id": "f7qW8Z7_w0s",
+    "title": "The History of the World, Every Year",
+    "channel": "Ollie Bye",
+    "topic": "history-and-civilizations",
+    "note": "Visual timeline of human civilizations across millennia."
+  },
+  {
+    "video_id": "p_di4Zn4wz4",
+    "title": "The Map of Mathematics",
+    "channel": "Domain of Science",
+    "topic": "math-and-logic",
+    "note": "A complete bird's-eye view of pure and applied mathematics."
+  },
+  {
+    "video_id": "OhCzX0iLnOc",
+    "title": "The Map of Physics",
+    "channel": "Domain of Science",
+    "topic": "science-and-nature",
+    "note": "How classical, quantum, and relativistic physics connect."
+  },
+  {
+    "video_id": "dGiQaabX3_o",
+    "title": "The Egg - A Short Story",
+    "channel": "Kurzgesagt – In a Nutshell",
+    "topic": "mind-and-philosophy",
+    "note": "A quiet philosophical thought experiment on consciousness."
+  },
+  {
+    "video_id": "MBRqu0YOH14",
+    "title": "Optimistic Nihilism",
+    "channel": "Kurzgesagt – In a Nutshell",
+    "topic": "mind-and-philosophy",
+    "note": "Finding meaning and agency in a vast universe."
+  },
+  {
+    "video_id": "1yT20u08k9c",
+    "title": "The Man Who Accidentally Killed The Most People In History",
+    "channel": "Veritasium",
+    "topic": "history-and-civilizations",
+    "note": "The story of Thomas Midgley Jr., leaded gasoline, and CFCs."
+  },
+  {
+    "video_id": "LxgMdjyw8uw",
+    "title": "The Most Important Algorithm Of All Time",
+    "channel": "Veritasium",
+    "topic": "coding-and-computing",
+    "note": "The history and impact of the Fast Fourier Transform."
+  },
+  {
+    "video_id": "S9JGmA5_unY",
+    "title": "How secure is 256 bit security?",
+    "channel": "3Blue1Brown",
+    "topic": "coding-and-computing",
+    "note": "Making astronomical cryptographic numbers intuitive."
+  },
+  {
+    "video_id": "9k-45vQ3Z3c",
+    "title": "Why You Can't Build a Spaceship Without This",
+    "channel": "Real Engineering",
+    "topic": "space-and-cosmos",
+    "note": "Materials science and thermal protection in spacecraft."
+  },
+  {
+    "video_id": "zNzzGUG2mhk",
+    "title": "The Secret Life of Chaos",
+    "channel": "BBC",
+    "topic": "science-and-nature",
+    "note": "How simple rules produce complex, self-organizing systems."
+  },
+  {
+    "video_id": "N9qYF9DZPdw",
+    "title": "The Art of Code",
+    "channel": "Dylan Beattie",
+    "topic": "longform-and-culture",
+    "note": "Esoteric languages, creative coding, and software as art."
+  },
+  {
+    "video_id": "2T5_0AGdFic",
+    "title": "The Dishwasher: An Engineering Marvel",
+    "channel": "Technology Connections",
+    "topic": "systems-and-craft",
+    "note": "Why everyday appliances are smarter than we think."
   }
 ]
