@@ -84,15 +84,42 @@ export default function LibraryView({ allVideos }: LibraryViewProps) {
           })}
         </div>
 
-        {activeTab === "history" && mounted && historyIds.length > 0 && (
-          <button
-            type="button"
-            onClick={handleClearHistory}
-            className="text-xs text-neutral-400 hover:text-red-500 dark:hover:text-red-400 transition-smooth px-2 py-1"
-          >
-            Clear history
-          </button>
-        )}
+        <div className="flex items-center gap-3">
+          {mounted && (likedIds.length > 0 || watchLaterIds.length > 0 || historyIds.length > 0) && (
+            <button
+              type="button"
+              onClick={() => {
+                const payload = {
+                  exportedAt: new Date().toISOString(),
+                  liked: likedIds,
+                  watchLater: watchLaterIds,
+                  history: historyIds,
+                };
+                const blob = new Blob([JSON.stringify(payload, null, 2)], {
+                  type: "application/json",
+                });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "rabbittube-library.json";
+                a.click();
+                URL.revokeObjectURL(url);
+              }}
+              className="text-xs text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-smooth px-2 py-1"
+            >
+              Export
+            </button>
+          )}
+          {activeTab === "history" && mounted && historyIds.length > 0 && (
+            <button
+              type="button"
+              onClick={handleClearHistory}
+              className="text-xs text-neutral-400 hover:text-red-500 dark:hover:text-red-400 transition-smooth px-2 py-1"
+            >
+              Clear history
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Content */}
